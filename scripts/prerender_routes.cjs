@@ -230,7 +230,7 @@ async function renderRouteWithCDP(cdp, baseUrl, routePath) {
 
         return snapshotHtml;
     } finally {
-        await cdp.send('Target.closeTarget', { targetId }).catch(() => {});
+        await cdp.send('Target.closeTarget', { targetId }).catch(() => { });
     }
 }
 
