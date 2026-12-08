@@ -3,6 +3,7 @@ const path = require('path');
 const http = require('http');
 const os = require('os');
 const { spawn } = require('child_process');
+const WebSocket = require('ws');
 
 const distDir = path.resolve(__dirname, '../dist');
 const templatePath = path.join(distDir, 'index.html');
@@ -129,11 +130,11 @@ class CDPClient {
 
     async connect() {
         await new Promise((resolve, reject) => {
-            this.ws.addEventListener('open', resolve, { once: true });
-            this.ws.addEventListener('error', reject, { once: true });
+            this.ws.once('open', resolve);
+            this.ws.once('error', reject);
         });
-        this.ws.addEventListener('message', (event) => {
-            const msg = JSON.parse(event.data);
+        this.ws.on('message', (data) => {
+            const msg = JSON.parse(data.toString());
             if (msg.id && this.pending.has(msg.id)) {
                 const { resolve, reject } = this.pending.get(msg.id);
                 this.pending.delete(msg.id);

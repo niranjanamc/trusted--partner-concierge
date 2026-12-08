@@ -67,7 +67,7 @@
 * **Exact Implementation Spec**:
   1. Add `<link rel="canonical" href="https://voyagemonk.com/" />` and `<meta name="robots" content="index, follow" />` to `index.html`.
   2. Update `public/sitemap.xml` to include all live public canonical URLs (`/`, `/corporate-travel`, `/luxury-concierge`, `/car-rental`, `/corporate-events`, `/flight-booking`, `/hotels`, `/visa`, `/about`, `/promise`, `/contact`, `/privacy`, `/terms`) with current `lastmod` dates (`2026-12-09`) and `https://voyagemonk.com` non-trailing-slash URLs (except `/`).
-  3. Explicitly exclude `/destinations` and `/services` from `sitemap.xml` and add `Disallow: /destinations` / `Disallow: /services` to `public/robots.txt` while they remain retired/disabled.
+  3. Exclude unrouted legacy pages (`/destinations`, `/services`) from `sitemap.xml` without adding dead `Disallow` rules to `public/robots.txt` (avoiding accidental blocks if those routes are introduced later).
 * **Acceptance Criteria**:
   - `public/sitemap.xml` is valid XML containing only HTTP 200 canonical HTTPS URLs.
   - `public/robots.txt` references `Sitemap: https://voyagemonk.com/sitemap.xml` and blocks retired routes only.

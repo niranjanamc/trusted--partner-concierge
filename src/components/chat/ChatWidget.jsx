@@ -144,10 +144,18 @@ const ChatWidget = () => {
         setMessages((prev) => [...prev, { role: 'user', text: userMsg }]);
         setIsLoading(true);
 
-        const botResponse = await sendMessageToMonk(userMsg, handleReportInquiry);
-
-        setMessages((prev) => [...prev, { role: 'bot', text: botResponse }]);
-        setIsLoading(false);
+        try {
+            const botResponse = await sendMessageToMonk(userMsg, handleReportInquiry);
+            setMessages((prev) => [...prev, { role: 'bot', text: botResponse }]);
+        } catch (error) {
+            console.error('Failed to send message to Monk:', error);
+            setMessages((prev) => [
+                ...prev,
+                { role: 'bot', text: 'Sorry, something went wrong. Please try again in a moment.' },
+            ]);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (

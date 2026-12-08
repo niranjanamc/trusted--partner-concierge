@@ -1,8 +1,6 @@
 # robots.txt for https://voyagemonk.com
 User-agent: *
 Allow: /
-Disallow: /destinations
-Disallow: /services
 
 # Sitemap
 Sitemap: https://voyagemonk.com/sitemap.xml

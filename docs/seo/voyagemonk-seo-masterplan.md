@@ -80,7 +80,7 @@ Because `voyagemonk.com` is a Vite + React 19 CSR SPA hosted on GitHub Pages:
   - Implement **Option A** full-DOM static pre-rendering at build time for `/` and all public routes (including `dist/index.html` canonical tag and fixed multiline meta replacement).
   - Standardize **non-`www` HTTPS** (`https://voyagemonk.com`) and **no trailing slash** (except `/`) across canonicals, `sitemap.xml`, internal `<Link>`s, and JSON-LD `@id`/`url` fields; enforce HTTPS redirect in GitHub Pages settings (SOP).
   - Add `/contact` route (and include in `sitemap.xml`) plus a catch-all `*` `NotFound` component rendering `<meta name="robots" content="noindex, nofollow" />` and navigation back to core hubs.
-  - Keep disabled/internal routes (`/destinations`, `/services`, any future `/admin` or `/booking-status`) excluded from `sitemap.xml` and disallowed in `robots.txt`.
+  - Keep disabled/unrouted pages (`/destinations`, `/services`) excluded from `sitemap.xml` (and avoid dead `Disallow` directives in `robots.txt` for non-existent routes so future launches aren't silently blocked); disallow only live sensitive/admin paths if added later.
 
 ### Pillar 2: Core Web Vitals, Mobile & Performance
 * **Current Findings**:
