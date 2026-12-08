@@ -58,7 +58,7 @@
 .desktopMenu {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.05rem;
 }
 
 .activeLink {
@@ -68,14 +68,15 @@
 }
 
 .navLink {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--color-text-dark);
     transition: color 0.2s ease;
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    white-space: nowrap;
 }
 
 .navLink:hover {
@@ -123,6 +124,10 @@
     border: none;
     color: var(--color-navy);
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
 }
 
 .mobileMenu {
@@ -135,7 +140,7 @@
     }
 
     .mobileToggle {
-        display: block;
+        display: flex;
     }
 
     .mobileMenu {

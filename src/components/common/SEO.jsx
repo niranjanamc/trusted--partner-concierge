@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { buildBreadcrumbSchema } from '../../data/seoSchemas';
 
 const DOMAIN = 'https://voyagemonk.com';
-const DEFAULT_TITLE = 'VoyageMonk | Corporate Travel Concierge & MICE Services Bangalore';
-const DEFAULT_DESCRIPTION = 'Bengaluru’s premier B2B travel concierge for corporate delegates and global citizens. Bespoke experiences, luxury logistics, and 17 years of trusted hospitality.';
-const DEFAULT_IMAGE = `${DOMAIN}/favicon.png`;
+const DEFAULT_TITLE = 'VoyageMonk | Corporate Travel & Luxury Concierge India';
+const DEFAULT_DESCRIPTION = "Bengaluru corporate travel desk & luxury concierge. Flights, MICE offsites, hotels, chauffeur fleets & visas across India with 17+ years expertise.";
+const DEFAULT_IMAGE = `${DOMAIN}/og-voyagemonk.jpg`;
 
 const SEO = ({
     title,
@@ -12,23 +13,60 @@ const SEO = ({
     canonicalPath = '',
     ogType = 'website',
     ogImage = DEFAULT_IMAGE,
-    schema = null
+    noindex = false,
+    breadcrumbs = null,
+    schema = null,
 }) => {
-    const fullTitle = title ? `${title} | VoyageMonk` : DEFAULT_TITLE;
-    const cleanPath = canonicalPath ? (canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`) : '';
-    const canonicalUrl = `${DOMAIN}${cleanPath}`;
-    const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${DOMAIN}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+    const fullTitle = !title
+        ? DEFAULT_TITLE
+        : /voyagemonk/i.test(title)
+            ? title
+            : `${title} | VoyageMonk`;
 
-    const schemasToRender = schema
-        ? (Array.isArray(schema) ? schema : [schema])
-        : [];
+    const cleanPath = canonicalPath
+        ? (canonicalPath === '/' ? '' : (canonicalPath.startsWith('/') ? canonicalPath.replace(/\/+$/, '') : `/${canonicalPath.replace(/\/+$/, '')}`))
+        : '';
+    const canonicalUrl = `${DOMAIN}${cleanPath || '/'}`;
+    const resolvedOgImage = ogImage.startsWith('http')
+        ? ogImage
+        : `${DOMAIN}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+
+    const schemasToRender = [];
+    if (schema) {
+        if (Array.isArray(schema)) {
+            schemasToRender.push(...schema.filter(Boolean));
+        } else {
+            schemasToRender.push(schema);
+        }
+    }
+    if (Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
+        schemasToRender.push(buildBreadcrumbSchema(breadcrumbs));
+    }
+
+    const robotsValue = noindex ? 'noindex, nofollow' : 'index, follow';
+
+    useEffect(() => {
+        // Ensure pre-rendered robots/canonical tags don't linger on SPA route transitions (e.g., 404)
+        const robotsMetas = Array.from(document.head.querySelectorAll('meta[name="robots"]'));
+        if (robotsMetas.length > 1) {
+            robotsMetas.slice(0, -1).forEach((el) => el.remove());
+        }
+        const activeRobots = document.head.querySelector('meta[name="robots"]');
+        if (activeRobots && activeRobots.getAttribute('content') !== robotsValue) {
+            activeRobots.setAttribute('content', robotsValue);
+        }
+        if (noindex) {
+            document.head.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
+        }
+    }, [robotsValue, noindex, canonicalUrl]);
 
     return (
         <Helmet>
             {/* Standard HTML Meta */}
             <title>{fullTitle}</title>
             <meta name="description" content={description} />
-            <link rel="canonical" href={canonicalUrl} />
+            <meta name="robots" content={robotsValue} />
+            {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
             {/* Open Graph Tags */}
             <meta property="og:site_name" content="VoyageMonk" />
@@ -37,6 +75,8 @@ const SEO = ({
             <meta property="og:description" content={description} />
             <meta property="og:url" content={canonicalUrl} />
             <meta property="og:image" content={resolvedOgImage} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
 
             {/* Twitter Card Tags */}
             <meta name="twitter:card" content="summary_large_image" />
