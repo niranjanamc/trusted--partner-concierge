@@ -328,9 +328,13 @@ const PrivacyPolicy = () => {
     return (
         <div className={styles.page}>
             <SEO
-                title="Privacy Policy"
-                description="VoyageMonk Privacy Policy - learn how we collect, handle, and protect your personal information in compliance with data privacy regulations."
+                title="Privacy Policy & DPDP Data Protection | VoyageMonk"
+                description="Read VoyageMonk's Privacy Policy covering personal data collection, travel document security, cookie usage & rights under Indian IT & DPDP laws."
                 canonicalPath="/privacy"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Privacy Policy', path: '/privacy' },
+                ]}
             />
             {/* Hero */}
             <section className={styles.hero}>
@@ -368,7 +372,7 @@ const PrivacyPolicy = () => {
                 </aside>
 
                 {/* Main Content */}
-                <main className={styles.content}>
+                <div className={styles.content}>
                     <div className={styles.disclaimer}>
                         <strong>Your Data, Your Trust:</strong> VoyageMonk is committed to the transparent and responsible use of your personal information. We collect only what is necessary and use it only for the purposes described in this Policy.
                     </div>
@@ -394,7 +398,7 @@ const PrivacyPolicy = () => {
                             <strong>VoyageMonk</strong> · HSR Layout 5th Sector, Bengaluru, Karnataka 560102, India
                         </p>
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

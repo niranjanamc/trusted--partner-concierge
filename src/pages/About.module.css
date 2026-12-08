@@ -6,8 +6,6 @@
     position: relative;
     min-height: 70vh;
     width: 100%;
-    background-size: cover;
-    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -19,6 +17,15 @@
     overflow: hidden;
 }
 
+.heroBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
 .hero::after {
     content: '';
     position: absolute;
@@ -26,7 +33,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3));
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35));
     z-index: 0;
 }
 
@@ -178,7 +185,7 @@
 
 .servicesGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
     margin-top: 2rem;
 }
@@ -200,9 +207,10 @@
 }
 
 .serviceCardImage {
+    width: 100%;
     height: 260px;
-    background-size: cover;
-    background-position: center;
+    object-fit: cover;
+    display: block;
 }
 
 .serviceCardContent {

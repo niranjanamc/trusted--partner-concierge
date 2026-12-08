@@ -432,9 +432,13 @@ const Terms = () => {
     return (
         <div className={styles.page}>
             <SEO
-                title="Terms & Conditions"
-                description="VoyageMonk Terms & Conditions - booking policies, cancellations, payment terms, and user agreements for corporate and personal travel."
+                title="Terms, Booking & Cancellation Policy | VoyageMonk"
+                description="Review VoyageMonk's Terms & Conditions covering booking confirmations, payment rules, cancellation charges, travel documents & liability limits."
                 canonicalPath="/terms"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Terms & Conditions', path: '/terms' },
+                ]}
             />
             {/* Hero */}
             <section className={styles.hero}>
@@ -472,7 +476,7 @@ const Terms = () => {
                 </aside>
 
                 {/* Main Content */}
-                <main className={styles.content}>
+                <div className={styles.content}>
                     <div className={styles.disclaimer}>
                         <strong>Important Notice:</strong> VoyageMonk acts as a travel intermediary. These Terms govern your use of our services and your relationship with us. Your contract of carriage, accommodation, and ancillary services is directly with the respective service provider (airline, hotel, etc.) and subject to their individual terms.
                     </div>
@@ -498,7 +502,7 @@ const Terms = () => {
                             <strong>VoyageMonk</strong> · HSR Layout 5th Sector, Bengaluru, Karnataka 560102, India
                         </p>
                     </div>
-                </main>
+                </div>
             </div>
         </div>
     );

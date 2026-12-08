@@ -6,8 +6,10 @@ import Footer from './Footer';
 const Layout = ({ children }) => {
     return (
         <div className="app-container">
-            <TopBanner />
-            <Navbar />
+            <header>
+                <TopBanner />
+                <Navbar />
+            </header>
             <main className="main-content">
                 {children}
             </main>

@@ -7,18 +7,24 @@
     position: relative;
     min-height: 70vh;
     width: 100%;
-    background-image: url('https://images.unsplash.com/photo-1596176530529-78163a4f7af2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-    background-size: cover;
-    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     text-align: center;
     color: var(--color-white);
-    padding: 12rem 1rem 6rem;
+    padding: 12rem 1rem 5rem;
     box-sizing: border-box;
     overflow: hidden;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
 }
 
 .heroOverlay {
@@ -27,8 +33,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    /* Lighter gradient for brighter feel, but still dark enough for text */
-    background: linear-gradient(rgba(26, 47, 77, 0.6), rgba(26, 47, 77, 0.4));
+    background: linear-gradient(rgba(18, 34, 58, 0.72), rgba(26, 47, 77, 0.56));
     z-index: 1;
 }
 
@@ -56,15 +61,43 @@
     line-height: 1.6;
 }
 
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.heroSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    padding: 0.95rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.25s ease;
+}
+
+.heroSecondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    transform: translateY(-2px);
+}
+
 .heroCta {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     background-color: var(--color-gold);
-    color: var(--color-white);
-    padding: 1rem 2.5rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    color: var(--color-navy);
+    padding: 0.95rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     border-radius: 50px;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
@@ -113,7 +146,7 @@
 
 .featuresGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 2.5rem;
 }
 
@@ -165,7 +198,7 @@
 
 .carousel {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 2.5rem;
 }
 
@@ -184,9 +217,10 @@
 }
 
 .cardImage {
+    width: 100%;
     height: 240px;
-    background-size: cover;
-    background-position: center;
+    object-fit: cover;
+    display: block;
 }
 
 .cardContent {
