@@ -1,0 +1,33 @@
+# VoyageMonk
+
+> VoyageMonk (voyagemonk.com) is a Bengaluru-based B2B corporate travel management partner and bespoke B2C luxury travel concierge backed by 17+ years of hospitality expertise, serving clients across India and worldwide.
+
+## Core Offerings
+- **Managed Corporate Travel Desk (B2B)**: Consolidated travel management, negotiated corporate airfares & hotel rates, GST-compliant invoicing, VIP/Board travel handling, and 24/7 trip support.
+- **MICE & Corporate Events**: End-to-end corporate offsites, leadership retreats, conferences, RNR (Rest & Recreation) nights, and cocktail dinners across Bengaluru, Karnataka, and India.
+- **Corporate & Group Flight Booking**: Multi-city routing, negotiated corporate & group airfares, fast re-issuance, and proactive disruption rebooking.
+- **Hotels & Curated Stays**: Vetted 4-star/5-star business hotels, multi-room corporate blocks, luxury resorts, and VIP arrival coordination.
+- **Chauffeur-Driven Car Rental & Transfers**: Background-verified chauffeurs, airport transfers, local hourly packages (4h/8h), outstation trips, sedans, luxury SUVs, and tempo travellers with transparent upfront billing.
+- **Visa & Travel Documentation**: Business and tourist visa checklists, document audits, VFS biometric slot tracking, and pre-screening worldwide.
+- **Bespoke Luxury & Leisure Concierge (B2C)**: Tailor-made domestic and international itineraries for families, couples, and visiting executives.
+- **Safety Infrastructure**: Vetted chauffeurs, inspected modern fleet, first-aid preparedness, and dedicated women business traveler safety protocols.
+
+## Contact & Location
+- **Website**: https://voyagemonk.com
+- **Email**: info@voyagemonk.com
+- **Phone / WhatsApp**: +91 96637 11398 (https://wa.me/919663711398)
+- **Address**: HSR Layout 5th Sector, Bengaluru, Karnataka 560102, India
+- **Desk Hours**: Monday – Saturday, 9:00 AM – 6:00 PM IST (24/7 Active Trip Support)
+
+## Canonical Pages
+- [Home](https://voyagemonk.com/): Dual-funnel corporate travel & luxury concierge overview
+- [Corporate Travel Desk](https://voyagemonk.com/corporate-travel): Managed B2B travel desk, GST billing & SLA support
+- [Luxury Concierge](https://voyagemonk.com/luxury-concierge): Bespoke leisure holidays & custom itineraries
+- [Flight Booking](https://voyagemonk.com/flight-booking): Corporate air travel & group flight concierge
+- [Hotels](https://voyagemonk.com/hotels): Corporate hotel stays & luxury accommodations
+- [Car Rental](https://voyagemonk.com/car-rental): Chauffeur-driven car rental & airport transfers
+- [MICE & Corporate Events](https://voyagemonk.com/corporate-events): Corporate offsites, retreats & events
+- [Visa Services](https://voyagemonk.com/visa): Business & tourist visa assistance
+- [The Promise](https://voyagemonk.com/promise): Fleet standards, chauffeur vetting & women's travel safety
+- [About Us](https://voyagemonk.com/about): 17+ years of hospitality heritage & core values
+- [Contact](https://voyagemonk.com/contact): Direct inquiry form, phone, WhatsApp & Bengaluru desk details
